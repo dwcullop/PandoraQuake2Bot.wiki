@@ -8,15 +8,38 @@ The client to server packets are how the client informs the server of how a play
 
 ### Header
 
-1. `Sequence Number Long (4 bytes)`  
-   This is the packet sequence number.  Each packet from the client has a sequence number one higher than the previous packet.  
-[[More info on sequence numbers|SequenceNums]]
-1. `Last Received Sequence Number Long (4 bytes)`  
-   This is the sequence number of the packet the client last received from the server.  It lets the server know whether or not its last transmission was heard.
-1. `QPort Short (2 bytes)`   
-   This is the unique ID value that is chosen by the client in order to deal with things like proxies and firewalls.
-1. `Variable Message Data`  
-   The message data contains one (or possibly more) client message.  The section below has more information on client messages.
+<table width="100%">
+  <tbody><tr>
+    <th nowrap="" valign="top">Field</th>
+    <th nowrap="" valign="top">Length</th>
+    <th nowrap="" valign="top">Notes</th>
+  </tr>
+  <tr>
+    <td nowrap="" valign="top">Sequence Number</td>
+    <td nowrap="" valign="top">Long (4 bytes)</td>
+    <td valign="top">This is the packet sequence number.&nbsp; Each packet from the client has
+    a sequence number one higher than the previous packet.</td>
+  </tr>
+  <tr>
+    <td nowrap="" valign="top">Last Received<br>
+    Sequence Number</td>
+    <td nowrap="" valign="top">Long (4 bytes)</td>
+    <td valign="top">This is the sequence number of the packet the client last received from
+    the server.&nbsp; It lets the server know whether or not its last transmission was heard.</td>
+  </tr>
+  <tr>
+    <td nowrap="" valign="top">QPort</td>
+    <td nowrap="" valign="top">Short (2 bytes)</td>
+    <td valign="top">This is the unique ID value that is chosen by the client in order to deal
+    with things like proxies and firewalls.</td>
+  </tr>
+  <tr>
+    <td nowrap="" valign="top">Message Data</td>
+    <td nowrap="" valign="top">Variable</td>
+    <td valign="top">The message data contains one (or possibly more) client message.&nbsp;
+    The section below has more information on client messages.</td>
+  </tr>
+</tbody></table>
 
 ### Message Types
 
@@ -52,6 +75,7 @@ This message allows the client to send console commands to the remote server.  I
 
 Here is some sample code for how these packets could be parsed.
 
+````c++
     // #define for the Client Message Types
     #define CLC_BAD        0
     #define CLC_NOP        1
@@ -124,6 +148,7 @@ Here is some sample code for how these packets could be parsed.
     {
        pMsg->ReadString();
     }
+````
 
 ## Extra Information
 
@@ -133,6 +158,7 @@ Here is some extra information about a few of the packet types.
 
 Here are the known variables used in this packet:
 
+<table><tr><td>`fov`</td><td>Tells the server what the client's horizontal "Field of View" is </td></tr></table>
 1. `fov` Tells the server what the client's horizontal "Field of View" is 
 1. `rate` Indicates the maximum number of bytes the client should receive from the server per second 
 1. `msg` Indicates the minimum priority for SVC_PRINT messages 
