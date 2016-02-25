@@ -3,3 +3,5 @@
 * [[Intro|Main]]
 * [[Q2 Network Specs|Network-Specs]]
 * [[Helper Code|HelperCode]]
+* [Archive of the Original PandoraBot Site](https://web.archive.org/web/20010430080533/http://www.optics.arizona.edu/Pandora/) 
+
