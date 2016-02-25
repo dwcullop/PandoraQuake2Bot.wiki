@@ -1,16 +1,6 @@
-== Client Move Packet (`CLC_MOVE` (0x02))
+## Client Move Packet (`CLC_MOVE` (0x02))
 
-=== Purpose
-
-Sent each frame (each time the client's screen is redrawn), this message indicates to
-the server how the player is moving.  Each message contains not only how the client
-is moving currently, but how the client was moving for the last two frames.  Along
-with how much time passes between frames (which is also included), this gives the server
-three data points with which to work. Therefore, it can do prediction based not only on
-velocity, but on acceleration.
-
-The please note the section that is repeated 3 times (once for the current move, once
-for the previous move, and once for the move before that).
+### Purpose
 
 Sent each frame (each time the client's screen is redrawn), this message indicates to
 the server how the player is moving.  Each message contains not only how the client
@@ -22,7 +12,7 @@ velocity, but on acceleration.
 The please note the section that is repeated 3 times (once for the current move, once
 for the previous move, and once for the move before that).
 
-=== Data
+### Data
 
 <table border="1" width="100%" cellspacing="0" cellpadding="5">
   <tr>
@@ -40,12 +30,10 @@ for the previous move, and once for the move before that).
     <td nowrap valign="top">Frame Number</td>
     <td nowrap valign="top">Long (4 bytes)</td>
     <td valign="top">This is value of the frame that the client last received from the server
-    via a <a href="svc_frame.asp">SVC_FRAME</a> message.</td>
+    via a `SVC_FRAME` message.</td>
   </tr>
   <tr>
-    <td nowrap valign="top" colspan="3">The following is the set of fields
-    that is included **3** times.
-    </td>
+    <td nowrap valign="top" colspan="3">The following is the set of fields that is included **3** times.</td>
   </tr>
   <tr>
     <td nowrap valign="top">BitMask</td>
@@ -58,14 +46,14 @@ for the previous move, and once for the move before that).
     <td nowrap valign="top">Orientation (Pitch)</td>
     <td nowrap valign="top">Short (2 bytes)</td>
     <td valign="top">This is the pitch angle of the client.  It indicates how much the
-    client is looking up or down.  Please keep in mind that the axes are <strong>reversed</strong>.
+    client is looking up or down.  Please keep in mind that the axes are **reversed**.
       A positive pitch indicates the player is looking down, and a negative pitch
     indicates the player is looking up (like flying an airplane).  A zero value indicates
     the client is looking straight ahead.  Conversions between angles and shorts can be
     done with [[this code|HelperCode]].  This field is present if
-    bit 0x01 is set in the bitmask.<br>
+    bit 0x01 is set in the bitmask.  
     **NOTE**: Be sure to subtract the pitch value from the DeltaAngles field sent
-    in a <a href="svc_playerinfo.asp">SVC_PLAYERINFO</a> message.</td>
+    in a `SVC_PLAYERINFO` message.</td>
   </tr>
   <tr>
     <td nowrap valign="top">Orientation (Yaw)</td>
@@ -73,36 +61,31 @@ for the previous move, and once for the move before that).
     <td valign="top">This is the yaw angle of the client.  It indicates what direction
     the client is facing in the X/Y plane.  <a href="#AxisRelations">This table</a>
     explains how yaw angle relates to then direction the client is facing.  Conversions
-    between angles and shorts can be done with <a href="code.asp#AnglesShorts">this code</a>.
-    This field is present if bit 0x02 is set in the bitmask.<br>
-    <strong>NOTE</strong>: Be sure to subtract the yaw value from the DeltaAngles field sent
-    in a <a href="svc_playerinfo.asp">SVC_PLAYERINFO</a> message.</td>
+    between angles and shorts can be done with [[this code|HelperCode]].
+    This field is present if bit 0x02 is set in the bitmask.  
+    **NOTE**: Be sure to subtract the yaw value from the DeltaAngles field sent
+    in a `SVC_PLAYERINFO` message.</td>
   </tr>
   <tr>
     <td nowrap valign="top">Orientation (Roll)</td>
     <td nowrap valign="top">Short (2 bytes)</td>
     <td valign="top">This is the roll angle of the client.  It is not used in most Quake
     games (ever see a player turn cartwheels!?), and is included only for completeness /
-    future use.  Conversions between angles and shorts can be done with <a href="code.asp#AnglesShorts">this code</a>.  This field is present if bit 0x04 is set
-    in the bitmask.<br>
-    <strong>NOTE</strong>: Be sure to subtract the roll value from the DeltaAngles field sent
-    in a <a href="svc_playerinfo.asp">SVC_PLAYERINFO</a> message.</td>
+    future use.  Conversions between angles and shorts can be done with [[this code|HelperCode]].  This field is present if bit 0x04 is set in the bitmask.  
+    **NOTE**: Be sure to subtract the roll value from the DeltaAngles field sent in a `SVC_PLAYERINFO` message.</td>
   </tr>
   <tr>
     <td nowrap valign="top">Velocity (Forward)</td>
     <td nowrap valign="top">Short (2 bytes)</td>
-    <td valign="top">This is the speed the client is moving forward (or backward, if
-    negative).  The actual direction you move in relation to the X/Y coordinates on the
-    map depends on the <strong>yaw angle</strong>.  This field is present if bit 0x08 is
-    set in the bitmask.</td>
+    <td valign="top">This is the speed the client is moving forward (or backward, if negative).  The actual direction you move in relation to the X/Y coordinates on the map depends on the **yaw angle**.  This field is present if bit 0x08 is set in the bitmask.</td>
   </tr>
   <tr>
     <td nowrap valign="top">Velocity (Right)</td>
     <td nowrap valign="top">Short (2 bytes)</td>
     <td valign="top">This is the speed the client is moving (strafing) to the right (or left,
     if negative).  The actual direction you move in relation to the X/Y coordinates on
-    the map depends on the <strong>yaw angle</strong>.  However, <strong>right</strong>
-    is always 90° to the right of whatever direction <strong>forward</strong> is.  This
+    the map depends on the **yaw angle**.  However, **right**
+    is always 90° to the right of whatever direction **forward** is.  This
     field is present if bit 0x10 is set in the bitmask.</td>
   </tr>
   <tr>
@@ -127,7 +110,7 @@ for the previous move, and once for the move before that).
     special server functions.  This field is present if bit 0x80 is set in the bitmask.
       In the original Quake, the impulse value was used for weapon selection.  
     However, this has been abandoned in favor of the &quot;use &lt;weapon name&gt;&quot;
-    command, which is sent as <a href="clc_stringcmd.asp">CLC_STRINGCMD</a> message.</td>
+    command, which is sent as `CLC_STRINGCMD` message.</td>
   </tr>
   <tr>
     <td nowrap valign="top">Milliseconds</td>
@@ -141,19 +124,17 @@ for the previous move, and once for the move before that).
   <tr>
     <td nowrap valign="top">Lighting</td>
     <td nowrap valign="top">Byte</td>
-    <td valign="top">This is the amount of light directly under the client's player model as
-    rendered by the client.  There are 256 possible values (0x00 is complete darkness,
-    0xFF is bright light).</td>
+    <td valign="top">This is the amount of light directly under the client's player model as rendered by the client.  There are 256 possible values (0x00 is complete darkness, 0xFF is bright light).</td>
   </tr>
   <tr>
     <td nowrap valign="top" colspan="3">End set of repeated fields</td>
   </tr>
 </table>
 
-==== <a name="AxisRelations">Axis Relation to Yaw Angles</a>
+#### <a name="AxisRelations"></a>Axis Relation to Yaw Angles
 
-<em>Indicates how the player's coordinates change when &quot;Forward&quot; and
-&quot;Right&quot; are positive.</em>
+Indicates how the player's coordinates change when &quot;Forward&quot; and
+&quot;Right&quot; are positive.
 
 <table border="1" cellspacing="0" cellpadding="5">
   <tr>
@@ -183,7 +164,7 @@ for the previous move, and once for the move before that).
   </tr>
 </table>
 
-==== <a name="Button">Possible Button Values</a>
+#### <a name="Button"></a>Possible Button Values
 
 <table border="1" cellspacing="0" cellpadding="5">
   <tr>
@@ -204,7 +185,15 @@ for the previous move, and once for the move before that).
   <tr>
     <td valign="top" align="left">0x80</td>
     <td valign="top" align="left">BUTTON_ANY</td>
-    <td valign="top" align="left">Indicates that at least one key is pressed<br>
+    <td valign="top" align="left">Indicates that at least one key is pressed  
     Used to proceed to the next level during intermission</td>
   </tr>
 </table>
+
+### Move checksum
+
+In order to prevent `CLC_MOVE` messages from being altered during transmission (like by a proxy bot, for example), each must include a checksum of its contents.  The checksum (also known as a "Message Digest") serves as sort of a digital signature, or fingerprint.  If the value of the checksum does not match what it should be based on the contents of the move packet, the entire move packet is ignored.
+
+#### MD4 Algorithm
+
+To calculate this checksum, iD Software uses an algorithm from RSA Data Security, Inc. known as MD4 (MD meaning "Message Digest"), by Ronald L. Rivest at the Massachusetts Institute of Technology.   For more information, read the document Internet RFC 1320, or view the MD4 source.
