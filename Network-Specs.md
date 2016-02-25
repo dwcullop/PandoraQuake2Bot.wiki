@@ -69,7 +69,8 @@ In this example, a sequence number will have an 'R' next to it if it is reliable
     <td valign="top" align="left">A sends B a reliable packet!</td>
   </tr>
   <tr>
-    <td valign="top" align="left" colspan="4">__For some strange reason, the above packet gets lost ...__
+    <td valign="top" align="left" colspan="4">
+For some strange reason, the above packet gets lost
     </td>
   </tr>
   <tr>
