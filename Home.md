@@ -11,3 +11,7 @@ I thought it had been lost forever, but after 17 years, here it is!  I'm posting
 ## Technical Info
 
 In addition to the bot's source code, the original site had lots of technical information about Q2 that many people found helpful.  I will be migrating that content to the projects Wiki pages.
+
+## Screenshots
+
+Here are some screenshots.
