@@ -14,4 +14,4 @@ In addition to the bot's source code, the original site had lots of technical in
 
 ## Screenshots
 
-Here are some screenshots.
+Here are some [[screenshots|Screenshots]] that I took using the latest build to refresh my memory of what it looked like.
